@@ -101,6 +101,7 @@ import GuardianVerifyScreen, { GuardedIntent, GUARDIAN_RELEASE_COST } from './Gu
 import { Screen, ScreenHeader } from '../design/primitives';
 import Icon, { IconName } from '../ui/Icon';
 import { tapLight } from '../ui/haptics';
+import { goodMoment } from '../data/reviewPrompt';
 
 type Tab = 'home' | 'apps' | 'timer';
 type Overlay =
@@ -1830,7 +1831,7 @@ export default function MainApp({
           should make knowingly. Both ways out are offered: buy a Bailout, or
           start anyway with eyes open. */}
       {/* Pro gates, in the app's own voice rather than the platform's. */}
-      <StreakCelebration days={streakCelebration} onDismiss={() => setStreakCelebration(null)} />
+      <StreakCelebration days={streakCelebration} onDismiss={() => { setStreakCelebration(null); goodMoment(); }} />
       <ProGateDialog
         visible={!!proGate}
         title={proGate?.title ?? ''}
